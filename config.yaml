@@ -1,0 +1,57 @@
+# ─────────────────────────────────────────────────────────────
+#  Fraud Detection System — Master Configuration
+# ─────────────────────────────────────────────────────────────
+
+# ── Data Paths ────────────────────────────────────────────────
+data:
+  raw_path: "data/raw/synthetic_data.csv"
+  processed_path: "data/processed/processed_data.csv"
+  external_path: "data/external/"
+  test_size: 0.2
+  random_state: 42
+
+# ── Feature Engineering ───────────────────────────────────────
+features:
+  target: "isFraud"
+  numeric_cols:
+    - "amount"
+    - "oldbalanceOrg"
+    - "newbalanceOrig"
+    - "balance_delta"
+    - "amount_to_balance_ratio"
+  categorical_cols:
+    - "type"
+  transaction_types:
+    - "PAYMENT"
+    - "TRANSFER"
+    - "CASH_OUT"
+    - "DEBIT"
+    - "CASH_IN"
+  apply_smote: true
+
+# ── Model ─────────────────────────────────────────────────────
+model:
+  version: "1.0.0"
+  model_path: "models/fraud_model.pkl"
+  scaler_path: "models/scaler.pkl"
+  eval_path: "models/eval_results.pkl"
+  algorithm: "xgboost"
+  params:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: 10   # handles class imbalance
+    eval_metric: "logloss"
+    random_state: 42
+
+# ── Inference ─────────────────────────────────────────────────
+inference:
+  fraud_threshold: 0.5      # probability cutoff for fraud label
+
+# ── Streamlit App ─────────────────────────────────────────────
+app:
+  title: "Fraud Detection System"
+  page_icon: "🛡️"
+  layout: "wide"

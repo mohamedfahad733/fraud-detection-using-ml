@@ -1,0 +1,141 @@
+/* ────────────────────────────────────────────────────────────
+   Fraud Detection Dashboard — Custom CSS Dark Theme
+   ──────────────────────────────────────────────────────────── */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Root Variables ──────────────────────────────────────── */
+:root {
+  --bg-primary:   #0F172A;
+  --bg-card:      #1E293B;
+  --bg-card-hover:#243146;
+  --accent:       #7C3AED;
+  --accent-light: #A78BFA;
+  --success:      #00C9A7;
+  --danger:       #FF4B4B;
+  --text-primary: #F1F5F9;
+  --text-muted:   #94A3B8;
+  --border:       #334155;
+  --radius:       12px;
+  --shadow:       0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Global ──────────────────────────────────────────────── */
+html, body, [class*="css"] {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Streamlit Main Container ────────────────────────────── */
+.main .block-container {
+  padding: 2rem 2.5rem;
+  max-width: 1280px;
+}
+
+/* ── Metric Cards ────────────────────────────────────────── */
+[data-testid="stMetric"] {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease;
+}
+[data-testid="stMetric"]:hover {
+  border-color: var(--accent-light);
+}
+[data-testid="stMetricLabel"] {
+  color: var(--text-muted) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+[data-testid="stMetricValue"] {
+  color: var(--text-primary) !important;
+  font-size: 1.8rem !important;
+  font-weight: 700;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background-color: var(--bg-card) !important;
+  border-right: 1px solid var(--border);
+}
+[data-testid="stSidebar"] * {
+  color: var(--text-primary) !important;
+}
+
+/* ── Tab Bar ─────────────────────────────────────────────── */
+[data-testid="stTabs"] [role="tab"] {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: 8px 8px 0 0;
+  transition: color 0.2s;
+}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+  color: var(--accent-light) !important;
+  border-bottom: 2px solid var(--accent) !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.stButton > button {
+  background: linear-gradient(135deg, var(--accent), #4F46E5) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.4rem !important;
+  transition: opacity 0.2s, transform 0.1s;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.4);
+}
+.stButton > button:hover {
+  opacity: 0.88 !important;
+  transform: translateY(-1px);
+}
+.stButton > button:active {
+  transform: translateY(0);
+}
+
+/* ── File Uploader ───────────────────────────────────────── */
+[data-testid="stFileUploader"] {
+  background: var(--bg-card);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+[data-testid="stFileUploader"]:hover {
+  border-color: var(--accent-light);
+}
+
+/* ── DataFrames / Tables ─────────────────────────────────── */
+[data-testid="stDataFrame"] {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ── Success / Warning Alerts ────────────────────────────── */
+.stAlert {
+  border-radius: var(--radius) !important;
+}
+
+/* ── Headings ─────────────────────────────────────────────── */
+h1 { font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-weight: 600; color: var(--accent-light); }
+h3 { font-weight: 500; color: var(--text-muted); }
+
+/* ── Divider ─────────────────────────────────────────────── */
+hr {
+  border-color: var(--border) !important;
+  margin: 1.5rem 0;
+}
+
+/* ── Select / Slider ─────────────────────────────────────── */
+[data-testid="stSlider"] > div > div > div > div {
+  background: var(--accent) !important;
+}
